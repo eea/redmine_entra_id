@@ -17,7 +17,7 @@ Microsoft EntraID is Microsoft's cloud-based identity and access management serv
   automatic user creation
 - **User Synchronization**: One-way sync of EntraId users to Redmine
 - **Group Synchronization**: One-way sync of EntraID groups and memberships to Redmine
-- **Exclusive Mode**: Option to disable local Redmine authentication entirely
+- **Exclusive Mode**: Disable password authentication through `ENTRA_ID_EXCLUSIVE=true` while leaving API keys available
 
 ## Requirements
 
@@ -92,6 +92,7 @@ From your app registration overview page, copy:
    export ENTRA_ID_CLIENT_ID="12345678-1234-1234-1234-123456789012"
    export ENTRA_ID_CLIENT_SECRET="your-client-secret-here"
    export ENTRA_ID_TENANT_ID="87654321-4321-4321-4321-210987654321"
+   export ENTRA_ID_EXCLUSIVE="false"
    ```
 
    **Plugin Settings** (via Administration > Plugins > Configure):
@@ -99,9 +100,13 @@ From your app registration overview page, copy:
    | Setting       | Description                          | Default |
    | ------------- | ------------------------------------ | ------- |
    | **Enabled**   | Enable/disable the plugin            | `false` |
-   | **Exclusive** | Disable local Redmine authentication | `false` |
+   | **Exclusive** | Read-only status from `ENTRA_ID_EXCLUSIVE`; `true` blocks password login, including HTTP Basic. API keys remain available. | `false` |
 
-3. **Save the configuration**
+   The `Exclusive` value is changed in the deployment environment, not on the
+   plugin settings page. Restart Redmine after changing it. Existing sessions
+   are not automatically revoked.
+
+3. **Save the Enabled setting**
 
 ## Usage
 

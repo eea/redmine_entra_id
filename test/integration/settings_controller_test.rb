@@ -50,4 +50,15 @@ class SettingsControllerTest < Redmine::IntegrationTest
       assert_select "em.info", text: "Set via ENTRA_ID_TENANT_ID environment variable"
     end
   end
+
+  test "exclusive setting shows environment value and cannot be submitted" do
+    log_user("admin", "admin")
+    ENV["ENTRA_ID_EXCLUSIVE"] = "true"
+
+    get plugin_settings_path("entra_id")
+
+    assert_response :success
+    assert_select "input[name='settings[exclusive]']", count: 0
+    assert_select "em.info", text: /ENTRA_ID_EXCLUSIVE/
+  end
 end

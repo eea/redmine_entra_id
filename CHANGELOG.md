@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15
+
+- Changed: Source exclusive mode from `ENTRA_ID_EXCLUSIVE` and enforce it for password authentication
+- Removed: The `bypass=true` local login exception; API keys remain unchanged
+
 ## 1.0.0
 
 - Redmine 6.1 compliance

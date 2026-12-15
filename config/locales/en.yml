@@ -5,7 +5,7 @@ en:
   entra_id_enabled: "Enable Entra ID authentication"
   entra_id_enabled_info: "Allow users to authenticate using Microsoft Entra ID"
   entra_id_exclusive: "Exclusive mode"
-  entra_id_exclusive_info: "Disable local authentication and require Entra ID for all users"
+  entra_id_exclusive_info: "Set via ENTRA_ID_EXCLUSIVE environment variable. When true, password authentication is disabled; API keys are unaffected."
   entra_id_client_id: "Client ID"
   entra_id_client_id_info: "Set via ENTRA_ID_CLIENT_ID environment variable"
   entra_id_client_secret: "Client Secret"

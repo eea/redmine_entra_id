@@ -5,9 +5,19 @@ require_relative "../test_helper"
 class EntraIdTest < ActiveSupport::TestCase
   setup do
     Setting.plugin_entra_id = {
-      enabled: true,
-      exclusive: false
+      enabled: true
     }
+  end
+
+  test "exclusive mode is enabled only by true environment value" do
+    Setting.plugin_entra_id = Setting.plugin_entra_id.merge(exclusive: true)
+    assert_not EntraId.exclusive?
+
+    ENV["ENTRA_ID_EXCLUSIVE"] = "false"
+    assert_not EntraId.exclusive?
+
+    ENV["ENTRA_ID_EXCLUSIVE"] = "true"
+    assert EntraId.exclusive?
   end
 
 

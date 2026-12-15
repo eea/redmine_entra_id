@@ -8,7 +8,6 @@ Redmine::Plugin.register :entra_id do
 
   settings default: {
     enabled: false,
-    exclusive: false,
     client_id: "",
     client_secret: "",
     tenant_id: ""
@@ -16,8 +15,11 @@ Redmine::Plugin.register :entra_id do
 end
 
 Rails.application.config.after_initialize do
+  require_relative "lib/entra_id/password_authentication"
+
   EmailAddress.include EmailAddress::Identifiable
   User.include User::Identifiable
+  User.singleton_class.prepend EntraId::PasswordAuthentication
 
   SettingsController.include EntraId::MaskableSettings
   UserQuery.include EntraId::UserQueryPatch

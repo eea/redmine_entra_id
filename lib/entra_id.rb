@@ -23,7 +23,7 @@ module EntraId
     end
 
     def exclusive?
-      settings[:exclusive]
+      ENV["ENTRA_ID_EXCLUSIVE"] == "true"
     end
 
     def client_id
