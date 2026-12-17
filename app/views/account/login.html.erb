@@ -3,7 +3,7 @@
 <% if EntraId.enabled? %>
     <%= render "login_form" unless EntraId.exclusive? %>
     <%= render "entra_id_button" %>
-<% elsif !EntraId.exclusive? %>
+<% else %>
     <%= render "login_form" %>
 <% end %>
 

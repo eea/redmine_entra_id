@@ -9,17 +9,6 @@ class EntraIdTest < ActiveSupport::TestCase
     }
   end
 
-  test "exclusive mode is enabled only by true environment value" do
-    Setting.plugin_entra_id = Setting.plugin_entra_id.merge(exclusive: true)
-    assert_not EntraId.exclusive?
-
-    ENV["ENTRA_ID_EXCLUSIVE"] = "false"
-    assert_not EntraId.exclusive?
-
-    ENV["ENTRA_ID_EXCLUSIVE"] = "true"
-    assert EntraId.exclusive?
-  end
-
 
   test "client_secret returns nil when environment variable is not set" do
     ENV.delete("ENTRA_ID_CLIENT_SECRET")
@@ -89,5 +78,31 @@ class EntraIdTest < ActiveSupport::TestCase
     ENV["ENTRA_ID_TENANT_ID"] = "env-tenant-id"
     
     assert_equal "env-tenant-id", EntraId.tenant_id
+  end
+
+  test "exclusive? is false when env var is unset" do
+    with_modified_env("ENTRA_ID_EXCLUSIVE" => nil) do
+      assert_not EntraId.exclusive?
+    end
+  end
+
+  test "exclusive? is true when env var is set to true" do
+    with_modified_env("ENTRA_ID_EXCLUSIVE" => "true") do
+      assert EntraId.exclusive?
+    end
+  end
+
+  test "exclusive? is case insensitive" do
+    with_modified_env("ENTRA_ID_EXCLUSIVE" => "TRUE") do
+      assert EntraId.exclusive?
+    end
+  end
+
+  test "exclusive? ignores the plugin setting" do
+    with_modified_env("ENTRA_ID_EXCLUSIVE" => nil) do
+      Setting.plugin_entra_id = Setting.plugin_entra_id.merge(exclusive: true)
+
+      assert_not EntraId.exclusive?
+    end
   end
 end

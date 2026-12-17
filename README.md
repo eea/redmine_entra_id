@@ -17,7 +17,7 @@ Microsoft EntraID is Microsoft's cloud-based identity and access management serv
   automatic user creation
 - **User Synchronization**: One-way sync of EntraId users to Redmine
 - **Group Synchronization**: One-way sync of EntraID groups and memberships to Redmine
-- **Exclusive Mode**: Disable password authentication through `ENTRA_ID_EXCLUSIVE=true` while leaving API keys available
+- **Exclusive Mode**: Disable local account sign-in and API access through `ENTRA_ID_EXCLUSIVE`; only Entra ID users can authenticate
 
 ## Requirements
 
@@ -97,14 +97,14 @@ From your app registration overview page, copy:
 
    **Plugin Settings** (via Administration > Plugins > Configure):
 
-   | Setting       | Description                          | Default |
-   | ------------- | ------------------------------------ | ------- |
-   | **Enabled**   | Enable/disable the plugin            | `false` |
-   | **Exclusive** | Read-only status from `ENTRA_ID_EXCLUSIVE`; `true` blocks password login, including HTTP Basic. API keys remain available. | `false` |
+   | Setting              | Description                                                                                                                                              | Default |
+   | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+   | **Enabled**          | Enable/disable the plugin                                                                                                                                | `false` |
+   | **Local account login** | Read-only state from `ENTRA_ID_EXCLUSIVE`; when disabled, local sign-in is rejected and local accounts cannot use the API                            | —       |
 
-   The `Exclusive` value is changed in the deployment environment, not on the
-   plugin settings page. Restart Redmine after changing it. Existing sessions
-   are not automatically revoked.
+   The `Local account login` state is set in the deployment environment, not on
+   the plugin settings page. Restart Redmine after changing it. Existing
+   sessions are not automatically revoked.
 
 3. **Save the Enabled setting**
 
@@ -236,12 +236,14 @@ This section documents the synchronization policy currently implemented by the p
 
 ### Exclusive Mode
 
-When **Exclusive** mode is enabled:
+Exclusive mode is controlled by the `ENTRA_ID_EXCLUSIVE` environment
+variable (`true`, `1`, `yes` or `on`). When enabled:
 
-- Local Redmine authentication is disabled
-- Only Entra ID users can log in
-- Registration and password reset forms are hidden
-- Useful for corporate environments requiring centralized authentication
+- Local account sign-in is rejected on the login page; only Entra ID users can log in
+- Local accounts cannot use the API (API key, HTTP Basic or OAuth token); requests are rejected with 403
+- Entra ID users (accounts synced by the plugin, identified by `oid`) keep full access
+- The plugin settings page shows the current state read-only; the `bypass=true` exception no longer exists
+- To re-enable local accounts, set `ENTRA_ID_EXCLUSIVE=false` (or remove it) and restart Redmine
 
 ## Database Changes
 

@@ -1,9 +1,15 @@
 # Changelog
 
-## 2026-12-15
+## 1.1.0
 
-- Changed: Source exclusive mode from `ENTRA_ID_EXCLUSIVE` and enforce it for password authentication
-- Removed: The `bypass=true` local login exception; API keys remain unchanged
+- Exclusive mode is now controlled by the `ENTRA_ID_EXCLUSIVE` environment
+  variable (`true`, `1`, `yes` or `on`); the plugin setting no longer has an effect
+- Local account sign-in is rejected while exclusive mode is enabled (flash error,
+  redirect back to the login page)
+- Removed the `bypass=true` local login exception
+- API access (API key, HTTP Basic, OAuth token) is rejected with 403 for local
+  accounts while exclusive mode is enabled; Entra ID synced accounts keep API access
+- The plugin settings page shows the local account login state read-only instead of the exclusive checkbox
 
 ## 1.0.0
 

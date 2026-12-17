@@ -4,9 +4,9 @@
     <em class="info"><%= l(:entra_id_enabled_info) %></em>
 </p>
 <p>
-    <%= label_tag "settings[exclusive]", l(:entra_id_exclusive) %>
-    <strong><%= EntraId.exclusive? ? l(:general_text_Yes) : l(:general_text_No) %></strong>
-    <em class="info"><%= l(:entra_id_exclusive_info) %></em>
+    <label><%= l(:entra_id_local_accounts) %></label>
+    <strong><code><%= EntraId.exclusive? ? l(:entra_id_local_accounts_disabled) : l(:entra_id_local_accounts_enabled) %></code></strong>
+    <em class="info"><%= l(:entra_id_local_accounts_info) %></em>
 </p>
 <p>
     <label><%= l(:entra_id_client_id) %></label>

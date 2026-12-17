@@ -23,7 +23,7 @@ module EntraId
     end
 
     def exclusive?
-      ENV["ENTRA_ID_EXCLUSIVE"] == "true"
+      %w[true 1 yes on].include?(ENV["ENTRA_ID_EXCLUSIVE"].to_s.strip.downcase)
     end
 
     def client_id
