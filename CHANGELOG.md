@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed: API guard resolved the `User` constant to the plugin's `EntraId::User`
+  sync value object, which made every authenticated API request raise 500; use `::User.current`
+
 ## 1.1.0
 
 - Exclusive mode is now controlled by the `ENTRA_ID_EXCLUSIVE` environment
